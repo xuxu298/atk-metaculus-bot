@@ -211,6 +211,11 @@ def main():
     os.makedirs(f'{GOC}/ket-qua/{ngay}', exist_ok=True)
     print(f'[{dt.datetime.now():%Y-%m-%d %H:%M}] {len(posts)} câu mở ở {o.post or o.giai}; chế độ {"GỬI" if o.gui else "khô"}')
     for p in posts[:o.toi_da]:
+        if o.gui and not o.post:  # danh sách /posts/ không trả my_forecasts (đo 13/12 23:5x) ⇒ đọc trang chi tiết
+            try:
+                p = http(f"{API}/posts/{p['id']}/", tok=tok)
+            except Exception as e:
+                print(f"LỖI đọc {p['id']}: {e}"); continue
         q = p['question']
         if o.gui and (q.get('my_forecasts') or {}).get('latest'):
             print(f"bỏ {p['id']}: đã có dự báo"); continue
