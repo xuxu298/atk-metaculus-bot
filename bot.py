@@ -209,7 +209,7 @@ def main():
     posts = [http(f'{API}/posts/{o.post}/', tok=tok)] if o.post else [x for g in o.giai.split(',') for x in cau_mo(g.strip(), tok)]
     ngay = dt.datetime.now().strftime('%Y-%m-%d')
     os.makedirs(f'{GOC}/ket-qua/{ngay}', exist_ok=True)
-    print(f'{len(posts)} câu mở ở {o.post or o.giai}; chế độ {"GỬI" if o.gui else "khô"}')
+    print(f'[{dt.datetime.now():%Y-%m-%d %H:%M}] {len(posts)} câu mở ở {o.post or o.giai}; chế độ {"GỬI" if o.gui else "khô"}')
     for p in posts[:o.toi_da]:
         q = p['question']
         if o.gui and (q.get('my_forecasts') or {}).get('latest'):
